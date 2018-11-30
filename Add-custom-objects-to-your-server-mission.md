@@ -31,7 +31,7 @@ You can see a preview of the object on the right side of the panel. You can also
 
 When you decided which object you want to spawn, click the `Cursor` button that is located on the bottom left. This will spawn the selected object/item at the position you are currently looking at.
 
-![](https://i.imgur.com/vFUAc9X.jpg)
+![](https://i.imgur.com/KSnSR4o.jpg)
 
 ## Step 6
 While spawning the object at the cursor position already provides some rough placement, you might want to move around the object further or change its orientation. All these manipulations are done using the `Object Info` panel.
@@ -43,7 +43,7 @@ When you have selected an object the class name (if available) will be displayed
 ![](https://i.imgur.com/xHMnE7D.jpg)
 
 ## Step 7
-After you placed own all objects you want to add, press `SAVE` in the `Object Info` panel. You can do this at any given time to ensure you don't loose your progress.  
+After you placed down all objects you want to add, press `SAVE` in the `Object Info` panel. You can do this at any given time to ensure you don't loose your progress.  
 To export the objects simply press the `EXPORT` button. Now all placed objects will be exported and the code you need will be copied to your clipboard.  
 
 ![](https://i.imgur.com/o96Fjnu.jpg)
@@ -124,6 +124,6 @@ SpawnObject("Land_Construction_House2", "6159.585938 13.708900 2346.833008", "0.
 After saving the `init.c` you need to restart your server or game if it was for an offline mission. The objects should now be visible ingame where you previously placed them.
 
 ## Step 8
-**Profit**
+**Profit.**
 
 Note: `How to enable loot spawn on your customly placed objects` will be described on a different wiki page, coming soon.
