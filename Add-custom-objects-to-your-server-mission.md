@@ -1,6 +1,6 @@
 ## Step 1
 Start the community offline mode using the .bat file.  
-If you like to start it in a different way, pleas make sure that the parameter `-scrAllowFileWrite` is present.  
+If you like to start it in a different way, pleas make sure that the parameter `-scrAllowFileWrite` is present.
 Without it the `SAVE objects` function won't work!
 
 ## Step 2
