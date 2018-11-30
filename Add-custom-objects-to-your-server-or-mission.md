@@ -38,7 +38,7 @@ While spawning the object at the cursor position already provides some rough pla
 
 To manipulate an object/item you can click on it with your cursor, or click on the list of already spawned objects on the left of the panel.
 
-When you have selected an object the class name (if available) will be displayed inside the panel together with the values for position and orientation. You can change these values by typing in numbers or using the mouse wheel to in-/decrement them. Just hover over the value with your cursor if you want to use the mouse wheel.
+When you have selected an object the class name (if available) will be displayed inside the panel together with the values for position and orientation. You can change these values by typing in numbers or by hovering over the numbers, and using the mouse wheel to increase/decrease them.
 
 ![](https://i.imgur.com/xHMnE7D.jpg)
 
