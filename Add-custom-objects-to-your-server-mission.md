@@ -13,18 +13,18 @@ Now click the bottom right button `Toggle camera` in the menu that just opened. 
 
 ![](https://i.imgur.com/Y2Rb2SJ.jpg)
 
-## Step 2
+## Step 3
 Press `Y` (`Z` for QWERTZ-Keyboard users) to bring up the COM tool bar.
 
-## Step 3
+## Step 4
 Open the object spawner (OB) which is called `Items and Objects` when opened. 
 This is used for spawning in new objects into the world.
-Now Open the object info panel (click the little robot arm icon). 
+Now open the object info panel (click the little robot arm icon). 
 This panel is used to display info about select objects and also allows you to manipulate them.
 
 ![](https://i.imgur.com/BiTUR6u.jpg)
 
-## Step 4
+## Step 5
 Spawn in a building/item using the object spawner.
 To do this you can for example use one of the filters on the left side of the `Items and Objects` panel. Click on `Buildings` and use the search input to filter/find certain class names or scroll through them using the mousewheel.
 You can see a preview of the object on the right side of the panel. You can also drag around the preview using your mouse.
@@ -33,7 +33,7 @@ When you decided which object you want to spawn, click the `Cursor` button that 
 
 ![](https://i.imgur.com/vFUAc9X.jpg)
 
-## Step 5
+## Step 6
 While spawning the object at the cursor position already provides some rough placement, you might want to move around the object further or change its orientation. All these manipulations are done using the `Object Info` panel.
 
 To manipulate an object/item you can click on it with your cursor, or click on the list of already spawned objects on the left of the panel.
@@ -42,7 +42,7 @@ When you have selected an object the class name (if available) will be displayed
 
 ![](https://i.imgur.com/xHMnE7D.jpg)
 
-## Step 6
+## Step 7
 After you placed own all objects you want to add, press `SAVE` in the `Object Info` panel. You can do this at any given time to ensure you don't loose your progress.  
 To export the objects simply press the `EXPORT` button. Now all placed objects will be exported and the code you need will be copied to your clipboard.  
 
@@ -123,7 +123,7 @@ SpawnObject("Land_Construction_House2", "6159.585938 13.708900 2346.833008", "0.
 
 After saving the `init.c` you need to restart your server or game if it was for an offline mission. The objects should now be visible ingame where you previously placed them.
 
-## Step 7
+## Step 8
 **Profit**
 
 Note: `How to enable loot spawn on your customly placed objects` will be described on a different wiki page, coming soon.
