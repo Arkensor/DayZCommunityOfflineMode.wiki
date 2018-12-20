@@ -1,4 +1,4 @@
-To enable loot spawn on your custom placed objects you will need to add two extra lines into your `init.c` file mentioned in the wiki page `Add custom objects to your server or mission`, then perform a couple of other simple actions.
+To enable loot spawn on your custom placed objects you will need to add two extra lines into your `init.c` file mentioned in the wiki page [Add custom objects to your server or mission](https://github.com/Arkensor/DayZCommunityOfflineMode/wiki/Add-custom-objects-to-your-server-or-mission), then perform a couple of other simple actions.
 ```java
 CETesting hiveHook = GetTesting();               //Create CETesting object
 hiveHook.ExportProxyData("7500 0 7500", 10000);  //Centre of map, radius of how far to go out and find buildings.
