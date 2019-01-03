@@ -126,4 +126,4 @@ After saving the `init.c` you need to restart your server or game if it was for 
 ## Step 8
 **Profit.**
 
-Note: `How to enable loot spawn on your customly placed objects` will be described on a different wiki page, coming soon.
+Note: `How to enable loot spawn on your customly placed objects` is beeing described on a different wiki page here: [Enable loot for custom placed objects](https://github.com/Arkensor/DayZCommunityOfflineMode/wiki/Enable-loot-for-custom-placed-objects).
