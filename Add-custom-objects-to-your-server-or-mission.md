@@ -81,17 +81,19 @@ The `init.c` can be found at the following places:
 To add the helper function to your `init.c` you would do something like this:
 ```java
 //Spawn helper function
-void SpawnObject( string type, vector position, vector orientation )
+void SpawnObject(string objectName, vector position, vector orientation)
 {
-    auto obj = GetGame().CreateObject( type, position );
-    obj.SetPosition( position );
-    obj.SetOrientation( orientation );
-    //Force collision update
-    vector roll = obj.GetOrientation();
-    roll [ 2 ] = roll [ 2 ] - 1;
-    obj.SetOrientation( roll );
-    roll [ 2 ] = roll [ 2 ] + 1;
-    obj.SetOrientation( roll );
+    Object obj;
+    obj = Object.Cast(GetGame().CreateObject(objectName, "0 0 0"));
+    obj.SetPosition(position);
+    obj.SetOrientation(orientation);
+
+    // Force update collisions
+    if (obj.CanAffectPathgraph())
+    {
+        obj.SetAffectPathgraph(true, false);
+        GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(GetGame().UpdatePathgraphRegionByObject, 100, false, obj);
+    }
 }
 
 void main()
@@ -102,17 +104,19 @@ void main()
 Now inside the `void main()` function you put the objects you just exported. So in the end it looks something like this: 
 ```java
 //Spawn helper function
-void SpawnObject( string type, vector position, vector orientation )
+void SpawnObject(string objectName, vector position, vector orientation)
 {
-    auto obj = GetGame().CreateObject( type, position );
-    obj.SetPosition( position );
-    obj.SetOrientation( orientation );
-    //Force collision update
-    vector roll = obj.GetOrientation();
-    roll [ 2 ] = roll [ 2 ] - 1;
-    obj.SetOrientation( roll );
-    roll [ 2 ] = roll [ 2 ] + 1;
-    obj.SetOrientation( roll );
+    Object obj;
+    obj = Object.Cast(GetGame().CreateObject(objectName, "0 0 0"));
+    obj.SetPosition(position);
+    obj.SetOrientation(orientation);
+
+    // Force update collisions
+    if (obj.CanAffectPathgraph())
+    {
+        obj.SetAffectPathgraph(true, false);
+        GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(GetGame().UpdatePathgraphRegionByObject, 100, false, obj);
+    }
 }
 
 void main()
