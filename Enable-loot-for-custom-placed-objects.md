@@ -20,12 +20,13 @@ void SpawnObject( string type, vector position, vector orientation )
     auto obj = GetGame().CreateObject( type, position );
     obj.SetPosition( position );
     obj.SetOrientation( orientation );
-    //Force collision update
-    vector roll = obj.GetOrientation();
-    roll [ 2 ] = roll [ 2 ] - 1;
-    obj.SetOrientation( roll );
-    roll [ 2 ] = roll [ 2 ] + 1;
-    obj.SetOrientation( roll );
+
+    // Force update collisions
+    if (obj.CanAffectPathgraph())
+    {
+        obj.SetAffectPathgraph(true, false);
+        GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(GetGame().UpdatePathgraphRegionByObject, 100, false, obj);
+    }
 }
 
 void main()
@@ -77,12 +78,13 @@ void SpawnObject( string type, vector position, vector orientation )
     auto obj = GetGame().CreateObject( type, position );
     obj.SetPosition( position );
     obj.SetOrientation( orientation );
-    //Force collision update
-    vector roll = obj.GetOrientation();
-    roll [ 2 ] = roll [ 2 ] - 1;
-    obj.SetOrientation( roll );
-    roll [ 2 ] = roll [ 2 ] + 1;
-    obj.SetOrientation( roll );
+
+    // Force update collisions
+    if (obj.CanAffectPathgraph())
+    {
+        obj.SetAffectPathgraph(true, false);
+        GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(GetGame().UpdatePathgraphRegionByObject, 100, false, obj);
+    }
 }
 
 void main()
