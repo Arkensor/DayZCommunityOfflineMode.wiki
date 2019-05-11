@@ -12,4 +12,5 @@ Change line 3 to adjust the state.
 - true = enabled = loot and infected will spawn
 - false = disabled = loot and infected will **not** spawn
 
-This is an example of how the line looks like if the spawn should be disabled `protected bool HIVE_ENABLED = false;`
+This is an example of how the line looks like if the spawn should be disabled:  
+`protected bool HIVE_ENABLED = false;`
