@@ -1,7 +1,5 @@
 ## Step 1
 Start the community offline mode using the `DayZCommunityOfflineMode.bat` file.  
-If you like to start it in a different way, pleas make sure that the parameter `-scrAllowFileWrite` is present.
-Without it the `SAVE objects` function won't work!
 
 ## Step 2
 Go into the freecam mode, this makes it much easier to fly around in the world to place down your objects.  
@@ -51,18 +49,18 @@ To export the objects simply press the `EXPORT` button. Now all placed objects w
 An example export could look like this:
 ```java
 //Spawn helper function
-void SpawnObject(string objectName, vector position, vector orientation)
+void SpawnObject( string objectName, vector position, vector orientation )
 {
     Object obj;
     obj = Object.Cast(GetGame().CreateObject(objectName, "0 0 0"));
-    obj.SetPosition(position);
-    obj.SetOrientation(orientation);
+    obj.SetPosition( position );
+    obj.SetOrientation( orientation );
 
     // Force update collisions
-    if (obj.CanAffectPathgraph())
+    if ( obj.CanAffectPathgraph() )
     {
-        obj.SetAffectPathgraph(true, false);
-        GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(GetGame().UpdatePathgraphRegionByObject, 100, false, obj);
+        obj.SetAffectPathgraph( true, false );
+        GetGame().GetCallQueue( CALL_CATEGORY_SYSTEM ).CallLater( GetGame().UpdatePathgraphRegionByObject, 100, false, obj );
     }
 }
 
@@ -85,14 +83,14 @@ void SpawnObject(string objectName, vector position, vector orientation)
 {
     Object obj;
     obj = Object.Cast(GetGame().CreateObject(objectName, "0 0 0"));
-    obj.SetPosition(position);
-    obj.SetOrientation(orientation);
+    obj.SetPosition( position );
+    obj.SetOrientation( orientation );
 
     // Force update collisions
-    if (obj.CanAffectPathgraph())
+    if ( obj.CanAffectPathgraph() )
     {
         obj.SetAffectPathgraph(true, false);
-        GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(GetGame().UpdatePathgraphRegionByObject, 100, false, obj);
+        GetGame().GetCallQueue( CALL_CATEGORY_SYSTEM ).CallLater( GetGame().UpdatePathgraphRegionByObject, 100, false, obj );
     }
 }
 
@@ -108,22 +106,22 @@ void SpawnObject(string objectName, vector position, vector orientation)
 {
     Object obj;
     obj = Object.Cast(GetGame().CreateObject(objectName, "0 0 0"));
-    obj.SetPosition(position);
-    obj.SetOrientation(orientation);
+    obj.SetPosition( position );
+    obj.SetOrientation( orientation );
 
     // Force update collisions
-    if (obj.CanAffectPathgraph())
+    if (o bj.CanAffectPathgraph() )
     {
         obj.SetAffectPathgraph(true, false);
-        GetGame().GetCallQueue(CALL_CATEGORY_SYSTEM).CallLater(GetGame().UpdatePathgraphRegionByObject, 100, false, obj);
+        GetGame().GetCallQueue( CALL_CATEGORY_SYSTEM ).CallLater( GetGame().UpdatePathgraphRegionByObject, 100, false, obj );
     }
 }
 
 void main()
 {
 //Your custom spawned objects
-SpawnObject("Land_Construction_Crane", "6149.272949 28.847200 2346.562256", "-57.999992 0.000000 0.000000");
-SpawnObject("Land_Construction_House2", "6159.585938 13.708900 2346.833008", "0.000000 0.000000 0.000000");
+SpawnObject( "Land_Construction_Crane", "6149.272949 28.847200 2346.562256", "-57.999992 0.000000 0.000000" );
+SpawnObject( "Land_Construction_House2", "6159.585938 13.708900 2346.833008", "0.000000 0.000000 0.000000" );
 ...
 ```
 
