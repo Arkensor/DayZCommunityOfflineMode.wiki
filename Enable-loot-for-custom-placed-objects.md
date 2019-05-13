@@ -12,7 +12,8 @@ The `init.c` can be found at the following places:
 
 ## Step 1
 
-Inside the `void main()` function you put this new line under the last custom placed object from your exported objects
+Inside the `void main()` function you put this new line under the last custom placed object from your exported objects.  
+**Important note:** Make sure that the line containing `GetTesting().ExportProxyData(...)` is placed after the "CreateHive" function / INIT ECONOMY
 ```java
 //Spawn helper function
 void SpawnObject( string type, vector position, vector orientation )
@@ -31,6 +32,11 @@ void SpawnObject( string type, vector position, vector orientation )
 
 void main()
 {
+...
+//INIT ECONOMY --------------------------------------
+Hive myHive = CreateHive();
+...
+
 //Your custom spawned objects
 ...
 SpawnObject( "Land_Construction_Crane", "6149.272949 28.847200 2346.562256", "-57.999992 0.000000 0.000000" );
