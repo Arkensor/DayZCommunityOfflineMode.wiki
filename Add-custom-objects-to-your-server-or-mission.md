@@ -110,7 +110,7 @@ void SpawnObject(string objectName, vector position, vector orientation)
     obj.SetOrientation( orientation );
 
     // Force update collisions
-    if (o bj.CanAffectPathgraph() )
+    if ( obj.CanAffectPathgraph() )
     {
         obj.SetAffectPathgraph(true, false);
         GetGame().GetCallQueue( CALL_CATEGORY_SYSTEM ).CallLater( GetGame().UpdatePathgraphRegionByObject, 100, false, obj );
