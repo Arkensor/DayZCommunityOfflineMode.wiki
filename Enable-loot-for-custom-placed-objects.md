@@ -1,9 +1,9 @@
 To enable loot spawn on your custom placed objects you will need to add just one extra line into your `init.c` file mentioned in the wiki page [Add custom objects to your server or mission](https://github.com/Arkensor/DayZCommunityOfflineMode/wiki/Add-custom-objects-to-your-server-or-mission), then perform a couple of other simple actions.
 ```java
-GetTesting().ExportProxyData( "7500 0 7500", 10000 );  //Center of map, radius of how far to go out and find buildings.
+GetCEApi().ExportProxyData( "7500 0 7500", 10000 );  //Center of map, radius of how far to go out and find buildings.
 ```
 
-The `GetTesting();` function is used to activate the Central Economy Testing subset of features. From here, you are able to call the `ExportProxtData()` function, which takes 2 parameters. The first is the vector position of the center of the testing zone. The second is the radius around the center point to test for all buildings present on the map and potential loot locations.
+The `GetCEApi();` function is used to activate the Central Economy Testing subset of features. From here, you are able to call the `ExportProxtData()` function, which takes 2 parameters. The first is the vector position of the center of the testing zone. The second is the radius around the center point to test for all buildings present on the map and potential loot locations.
 
 The `init.c` can be found at the following places:  
 * For servers: `DayZServer\mpmissions\dayzOffline.chernarusplus\init.c`  
@@ -13,7 +13,7 @@ The `init.c` can be found at the following places:
 ## Step 1
 
 Inside the `void main()` function you put this new line under the last custom placed object from your exported objects.  
-**Important note:** Make sure that the line containing `GetTesting().ExportProxyData(...)` is placed after the "CreateHive" function / INIT ECONOMY
+**Important note:** Make sure that the line containing `GetCEApi().ExportProxyData(...)` is placed after the "CreateHive" function / INIT ECONOMY
 ```java
 //Spawn helper function
 void SpawnObject( string type, vector position, vector orientation )
@@ -42,7 +42,7 @@ Hive myHive = CreateHive();
 SpawnObject( "Land_Construction_Crane", "6149.272949 28.847200 2346.562256", "-57.999992 0.000000 0.000000" );
 SpawnObject( "Land_Construction_House2", "6159.585938 13.708900 2346.833008", "0.000000 0.000000 0.000000" );
 
-GetTesting().ExportProxyData( "7500 0 7500", 10000 );  //Centre of map, radius of how far to go out and find buildings.
+GetCEApi().ExportProxyData( "7500 0 7500", 10000 );  //Centre of map, radius of how far to go out and find buildings.
 ...
 ```
 
@@ -100,7 +100,7 @@ void main()
 SpawnObject("Land_Construction_Crane", "6149.272949 28.847200 2346.562256", "-57.999992 0.000000 0.000000");
 SpawnObject("Land_Construction_House2", "6159.585938 13.708900 2346.833008", "0.000000 0.000000 0.000000");
 
-//GetTesting().ExportProxyData( "7500 0 7500", 10000 );  //Centre of map, radius of how far to go out and find buildings.
+//GetCEApi().ExportProxyData( "7500 0 7500", 10000 );  //Centre of map, radius of how far to go out and find buildings.
 ...
 ```
 
