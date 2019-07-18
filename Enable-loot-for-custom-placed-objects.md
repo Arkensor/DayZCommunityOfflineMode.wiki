@@ -21,13 +21,10 @@ void SpawnObject( string type, vector position, vector orientation )
     auto obj = GetGame().CreateObject( type, position );
     obj.SetPosition( position );
     obj.SetOrientation( orientation );
-
-    // Force update collisions
-    if ( obj.CanAffectPathgraph() )
-    {
-        obj.SetAffectPathgraph( true, false );
-        GetGame().GetCallQueue( CALL_CATEGORY_SYSTEM ).CallLater( GetGame().UpdatePathgraphRegionByObject, 100, false, obj );
-    }
+    obj.SetOrientation( obj.GetOrientation() ); //Collision fix
+    obj.Update();
+    obj.SetAffectPathgraph( true, false );
+    if( obj.CanAffectPathgraph() ) GetGame().GetCallQueue( CALL_CATEGORY_SYSTEM ).CallLater( GetGame().UpdatePathgraphRegionByObject, 100, false, obj );
 }
 
 void main()
@@ -42,7 +39,7 @@ Hive myHive = CreateHive();
 SpawnObject( "Land_Construction_Crane", "6149.272949 28.847200 2346.562256", "-57.999992 0.000000 0.000000" );
 SpawnObject( "Land_Construction_House2", "6159.585938 13.708900 2346.833008", "0.000000 0.000000 0.000000" );
 
-GetCEApi().ExportProxyData( "7500 0 7500", 10000 );  //Centre of map, radius of how far to go out and find buildings.
+GetCEApi().ExportProxyData( "7500 0 7500", 10000 );  //Center of map, radius of how far to go out and find buildings.
 ...
 ```
 
