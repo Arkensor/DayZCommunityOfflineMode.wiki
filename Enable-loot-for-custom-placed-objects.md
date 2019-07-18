@@ -98,8 +98,8 @@ SpawnObject("Land_Construction_House2", "6159.585938 13.708900 2346.833008", "0.
 ...
 ```
 
-This will prevent the xml file being generated on every server restart, but can be uncommented when you add more custom placed objects, just make sure that if you keep this line `AFTER` any new custom placed objects, otherwise they will not be present for the check. Save the `init.c` file and close it.
+This will prevent the XML file being generated on every server restart but can be uncommented when you add more custom placed objects, just make sure that if you keep this line `AFTER` any new custom placed objects, otherwise they will not be present for the check. Save the `init.c` file and close it.
 
 ## Step 7
 
-Final step! All you have to do now, is turn your server on and head to your custom placed objects and check for loot!
+Final step! All you have to do now is turn your server on and head to your custom placed objects and check for loot!
