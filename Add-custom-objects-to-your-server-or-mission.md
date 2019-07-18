@@ -49,19 +49,14 @@ To export the objects simply press the `EXPORT` button. Now all placed objects w
 An example export could look like this:
 ```java
 //Spawn helper function
-void SpawnObject( string objectName, vector position, vector orientation )
+void SpawnObject( string type, vector position, vector orientation )
 {
-    Object obj;
-    obj = Object.Cast(GetGame().CreateObject(objectName, "0 0 0"));
+    auto obj = GetGame().CreateObject( type, position );
     obj.SetPosition( position );
     obj.SetOrientation( orientation );
-
-    // Force update collisions
-    if ( obj.CanAffectPathgraph() )
-    {
-        obj.SetAffectPathgraph( true, false );
-        GetGame().GetCallQueue( CALL_CATEGORY_SYSTEM ).CallLater( GetGame().UpdatePathgraphRegionByObject, 100, false, obj );
-    }
+    obj.SetOrientation( obj.GetOrientation() ); //Collision fix
+    obj.Update();
+    if( obj.CanAffectPathgraph() ) GetGame().GetCallQueue( CALL_CATEGORY_SYSTEM ).CallLater( GetGame().UpdatePathgraphRegionByObject, 100, false, obj );
 }
 
 //Your custom spawned objects
@@ -69,7 +64,7 @@ SpawnObject("Land_Construction_Crane", "6149.272949 28.847200 2346.562256", "-57
 SpawnObject("Land_Construction_House2", "6159.585938 13.708900 2346.833008", "0.000000 0.000000 0.000000");
 ```
 
-The `SpawnObject` helper function is used to spawn the objects. This function only needs to be presentent **ONCE** in your mission and can be placed nearly everywhere. However the easiest way is to just put it at the top your `init.c`. 
+The `SpawnObject` helper function is used to spawn the objects. This function only needs to be present **ONCE** in your mission and can be placed nearly everywhere. However, the easiest way is to just put it at the top of your `init.c`. 
 
 The `init.c` can be found at the following places:  
 * For servers: `DayZServer\mpmissions\dayzOffline.chernarusplus\init.c`  
@@ -79,19 +74,14 @@ The `init.c` can be found at the following places:
 To add the helper function to your `init.c` you would do something like this:
 ```java
 //Spawn helper function
-void SpawnObject(string objectName, vector position, vector orientation)
+void SpawnObject( string type, vector position, vector orientation )
 {
-    Object obj;
-    obj = Object.Cast(GetGame().CreateObject(objectName, "0 0 0"));
+    auto obj = GetGame().CreateObject( type, position );
     obj.SetPosition( position );
     obj.SetOrientation( orientation );
-
-    // Force update collisions
-    if ( obj.CanAffectPathgraph() )
-    {
-        obj.SetAffectPathgraph(true, false);
-        GetGame().GetCallQueue( CALL_CATEGORY_SYSTEM ).CallLater( GetGame().UpdatePathgraphRegionByObject, 100, false, obj );
-    }
+    obj.SetOrientation( obj.GetOrientation() ); //Collision fix
+    obj.Update();
+    if( obj.CanAffectPathgraph() ) GetGame().GetCallQueue( CALL_CATEGORY_SYSTEM ).CallLater( GetGame().UpdatePathgraphRegionByObject, 100, false, obj );
 }
 
 void main()
@@ -99,22 +89,17 @@ void main()
 ...
 ```
 
-Now inside the `void main()` function you put the objects you just exported. So in the end it looks something like this: 
+Now inside the `void main()` function you put the objects you just exported. So, in the end, it looks something like this: 
 ```java
 //Spawn helper function
-void SpawnObject(string objectName, vector position, vector orientation)
+void SpawnObject( string type, vector position, vector orientation )
 {
-    Object obj;
-    obj = Object.Cast(GetGame().CreateObject(objectName, "0 0 0"));
+    auto obj = GetGame().CreateObject( type, position );
     obj.SetPosition( position );
     obj.SetOrientation( orientation );
-
-    // Force update collisions
-    if ( obj.CanAffectPathgraph() )
-    {
-        obj.SetAffectPathgraph(true, false);
-        GetGame().GetCallQueue( CALL_CATEGORY_SYSTEM ).CallLater( GetGame().UpdatePathgraphRegionByObject, 100, false, obj );
-    }
+    obj.SetOrientation( obj.GetOrientation() ); //Collision fix
+    obj.Update();
+    if( obj.CanAffectPathgraph() ) GetGame().GetCallQueue( CALL_CATEGORY_SYSTEM ).CallLater( GetGame().UpdatePathgraphRegionByObject, 100, false, obj );
 }
 
 void main()
@@ -125,9 +110,9 @@ SpawnObject( "Land_Construction_House2", "6159.585938 13.708900 2346.833008", "0
 ...
 ```
 
-After saving the `init.c` you need to restart your server or game if it was for an offline mission. The objects should now be visible ingame where you previously placed them.
+After saving the `init.c` you need to restart your server or game if it was for an offline mission. The objects should now be visible in-game where you previously placed them.
 
 ## Step 8
 **Profit.**
 
-Note: `How to enable loot spawn on your customly placed objects` is beeing described on a different wiki page here: [Enable loot for custom placed objects](https://github.com/Arkensor/DayZCommunityOfflineMode/wiki/Enable-loot-for-custom-placed-objects).
+Note: `How to enable loot spawn on your custom placed objects` is being described on a different wiki page here: [Enable loot for custom placed objects](https://github.com/Arkensor/DayZCommunityOfflineMode/wiki/Enable-loot-for-custom-placed-objects).
